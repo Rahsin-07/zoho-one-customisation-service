@@ -792,7 +792,7 @@ function TrustedBrands() {
             fontFamily: 'Inter,sans-serif', fontSize: '0.72rem',
             fontWeight: 600, letterSpacing: 2.5, textTransform: 'uppercase',
             color: '#64748b',
-          }}>Trusted by 200+ businesses across 14 industries</span>
+          }}>Trusted by 200+ businesses across 20+ industries</span>
         </div>
 
         <div className="fade-up marquee">
@@ -934,7 +934,7 @@ function CaseStudies() {
           <div className="col-lg-8">
             <div className="section-label">Case Studies</div>
             <h2 className="section-title">
-              Real businesses. <span className="grad-blue-red">Real Zoho One rebuilds</span>
+              Business Growth Stories <span className="grad-blue-red">with Zoho</span>
             </h2>
             <p className="section-sub">
               Every project ZoFlowX takes on ends in a measurable change, faster operations, cleaner data, better margins. Here's what that looks like in practice.
@@ -1432,7 +1432,7 @@ function Resources() {
           <div className="col-lg-8">
             <div className="section-label">Insights</div>
             <h2 className="section-title">
-              Helpful guides for <span className="grad-blue-red">Zoho One</span>
+              Latest Zoho <span className="grad-blue-red">Insights & Updates</span>
             </h2>
             <p className="section-sub">
               Easy articles that show you what works, and how to use it in your business.
@@ -1548,16 +1548,10 @@ function Resources() {
 
 /* ===================== Contact ===================== */
 
-// Contact form — Zoho project enquiry
-const channels = [
-  { icon: 'bi-envelope-fill',   label: 'Email',    value: 'info@zoflowx.com',   href: 'mailto:info@zoflowx.com',    color: '#2563eb' },
-  { icon: 'bi-telephone-fill',  label: 'Call us',  value: '+91 8190 009 222',   href: 'tel:+918190009222',          color: '#dc2626' },
-  { icon: 'bi-whatsapp',        label: 'WhatsApp', value: 'Message us anytime', href: 'https://wa.me/918190009222', color: '#25d366' },
-]
-
+// Contact form — "Let's build your Zoho system" (two-column layout)
 function Contact() {
   const ref = useRef(null)
-  const [form, setForm] = useState({ name: '', email: '', phone: '', company: '', industry: '', requirement: '' })
+  const [form, setForm] = useState({ name: '', email: '', phone: '', requirement: '' })
   const [submitted, setSubmitted] = useState(false)
 
   useEffect(() => {
@@ -1576,172 +1570,150 @@ function Contact() {
     e.preventDefault()
     const subject = encodeURIComponent(`New Zoho project enquiry from ${form.name || 'website'}`)
     const body = encodeURIComponent(
-      `Name: ${form.name}\nCompany: ${form.company}\nIndustry: ${form.industry}\nEmail: ${form.email}\nPhone: ${form.phone}\n\nRequirement:\n${form.requirement}`
+      `Name: ${form.name}\nEmail: ${form.email}\nPhone: ${form.phone}\n\nRequirement:\n${form.requirement}`
     )
     window.location.href = `mailto:info@zoflowx.com?subject=${subject}&body=${body}`
     setSubmitted(true)
   }
 
+  const labelStyle = { fontSize: '0.82rem', fontWeight: 600, color: '#334155', fontFamily: 'Inter,sans-serif', marginBottom: 6, display: 'block' }
+
+  const contactCards = [
+    { icon: 'bi-whatsapp',       color: '#25d366', label: 'WhatsApp', value: '+91 81900 09222', sub: 'Chat with our team',     href: 'https://wa.me/918190009222' },
+    { icon: 'bi-envelope-fill',  color: '#2563eb', label: 'Email',    value: 'info@zoflowx.com', sub: 'We reply within a day',  href: 'mailto:info@zoflowx.com' },
+    { icon: 'bi-telephone-fill', color: '#dc2626', label: 'Call',     value: '+91 81900 09222', sub: 'Mon–Sat, 9am–11pm IST',  href: 'tel:+918190009222' },
+  ]
+
   return (
-    <section id="contact" ref={ref} style={{
-      background: '#fff', position: 'relative', overflow: 'hidden',
-    }}>
+    <section id="contact" ref={ref} style={{ background: '#fff', position: 'relative', overflow: 'hidden' }}>
       <div aria-hidden style={{ position: 'absolute', top: '-10%', left: '-5%', width: 500, height: 500, background: 'radial-gradient(circle, rgba(37,99,235,0.08), transparent 65%)', filter: 'blur(40px)' }} />
       <div aria-hidden style={{ position: 'absolute', bottom: '-10%', right: '-5%', width: 460, height: 460, background: 'radial-gradient(circle, rgba(245,158,11,0.08), transparent 65%)', filter: 'blur(40px)' }} />
 
       <div className="container position-relative">
-        <div className="text-center fade-up" style={{ maxWidth: 800, margin: '0 auto 40px' }}>
-          <div style={{ display: 'flex', justifyContent: 'center' }}>
-            <span className="section-label">Book a Meeting</span>
-          </div>
-          <h2 style={{fontWeight:700}} className="section-title">
-            Let's see if ZoFlowX is the <span className="grad-blue-red">right Zoho partner for you</span>
+        <div className="text-center fade-up" style={{ maxWidth: 820, margin: '0 auto 48px' }}>
+          <h2 style={{ fontWeight: 700 }} className="section-title">
+            Let&apos;s build your <span className="grad-blue-red">Zoho system</span>
           </h2>
           <p className="section-sub mx-auto">
-            One call. Sixty minutes. Zero pressure. We'll listen to how your business runs today, point out the two or three biggest Zoho One wins available to you, and give you a written summary, yours to keep, even if you never work with us again.
+            Tell us your requirements, and our team will connect with you shortly.
           </p>
         </div>
 
-        <div className="fade-up" style={{ maxWidth: 720, margin: '0 auto 28px' }}>
-          <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
-            {[
-              'Free 60-minute call with a senior Zoho architect',
-              'Honest review of your current Zoho setup (or your case for buying it)',
-              'Written summary of your biggest customization opportunities',
-              'Fixed-price Phase 1 quote (only if you ask)',
-              'No card, no slides, no obligation. Promise.',
-            ].map((b, i) => (
-              <li key={i} style={{ display: 'flex', gap: 12, alignItems: 'flex-start', fontFamily: 'Inter,sans-serif', fontSize: '0.95rem', color: '#475569', lineHeight: 1.6 }}>
-                <i className="bi bi-check-circle-fill" style={{ color: ['#2563eb', '#dc2626', '#f59e0b'][i % 3], fontSize: '1.05rem', marginTop: 2, flexShrink: 0 }} />
-                <span>{b}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <style>{`
+          .zfx-contact-row {
+            display: flex;
+            gap: 24px;
+            align-items: stretch;
+            max-width: 1100px;
+            margin: 0 auto;
+          }
+          .zfx-contact-left  { flex: 1 1 42%; min-width: 0; }
+          .zfx-contact-right { flex: 1 1 58%; min-width: 0; }
+          @media (max-width: 991px) {
+            .zfx-contact-row { flex-direction: column; }
+            .zfx-contact-left, .zfx-contact-right { flex: 1 1 100%; }
+          }
+        `}</style>
 
-        {/* Quick-contact strip */}
-        <div className="fade-up" style={{ display: 'flex', justifyContent: 'center', gap: 14, flexWrap: 'wrap', maxWidth: 840, margin: '0 auto 22px' }}>
-          {channels.map(ch => (
-            <a
-              key={ch.label}
-              href={ch.href}
-              target={ch.href.startsWith('http') ? '_blank' : undefined}
-              rel="noreferrer"
-              style={{
-                display: 'flex', alignItems: 'center', gap: 13,
-                padding: '14px 20px', background: '#fafaf7', border: '1px solid #e8e3dc',
-                borderRadius: 14, textDecoration: 'none', flex: '1 1 230px', minWidth: 220,
-                transition: 'all 0.3s var(--ease-out)',
-              }}
-              onMouseEnter={e => {
-                e.currentTarget.style.transform = 'translateY(-3px)'
-                e.currentTarget.style.borderColor = ch.color
-                e.currentTarget.style.boxShadow = `0 14px 30px ${ch.color}1f`
-                e.currentTarget.style.background = '#fff'
-              }}
-              onMouseLeave={e => {
-                e.currentTarget.style.transform = ''
-                e.currentTarget.style.borderColor = '#e8e3dc'
-                e.currentTarget.style.boxShadow = ''
-                e.currentTarget.style.background = '#fafaf7'
-              }}
-            >
-              <div style={{
-                width: 46, height: 46, borderRadius: 12,
-                background: `${ch.color}15`, color: ch.color,
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                fontSize: '1.25rem', flexShrink: 0,
-              }}>
-                <i className={`bi ${ch.icon}`} />
-              </div>
-              <div style={{ minWidth: 0 }}>
-                <div style={{ fontSize: '0.72rem', color: '#94a3b8', fontFamily: 'Inter,sans-serif', textTransform: 'uppercase', letterSpacing: 1.4, fontWeight: 700 }}>{ch.label}</div>
-                <div style={{ fontFamily: 'inter Sans,sans-serif', fontWeight: 700, fontSize: '0.96rem', color: '#0b1220', marginTop: 2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{ch.value}</div>
-              </div>
-            </a>
-          ))}
-        </div>
+        <div className="zfx-contact-row fade-up">
+          {/* LEFT — contact cards */}
+          <div className="zfx-contact-left">
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 18, height: '100%' }}>
+              {contactCards.map(ch => (
+                <a
+                  key={ch.label}
+                  href={ch.href}
+                  target={ch.href.startsWith('http') ? '_blank' : undefined}
+                  rel="noreferrer"
+                  style={{
+                    display: 'flex', alignItems: 'center', gap: 16,
+                    padding: '22px 24px', background: '#fafaf7', border: '1px solid #e8e3dc',
+                    borderRadius: 18, textDecoration: 'none', flex: 1,
+                    transition: 'all 0.3s var(--ease-out)',
+                  }}
+                  onMouseEnter={e => {
+                    e.currentTarget.style.transform = 'translateY(-3px)'
+                    e.currentTarget.style.borderColor = ch.color
+                    e.currentTarget.style.boxShadow = `0 14px 30px ${ch.color}1f`
+                    e.currentTarget.style.background = '#fff'
+                  }}
+                  onMouseLeave={e => {
+                    e.currentTarget.style.transform = ''
+                    e.currentTarget.style.borderColor = '#e8e3dc'
+                    e.currentTarget.style.boxShadow = ''
+                    e.currentTarget.style.background = '#fafaf7'
+                  }}
+                >
+                  <div style={{
+                    width: 52, height: 52, borderRadius: 14,
+                    background: `${ch.color}15`, color: ch.color,
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    fontSize: '1.4rem', flexShrink: 0,
+                  }}>
+                    <i className={`bi ${ch.icon}`} />
+                  </div>
+                  <div style={{ minWidth: 0 }}>
+                    <div style={{ fontSize: '0.72rem', color: '#94a3b8', fontFamily: 'Inter,sans-serif', textTransform: 'uppercase', letterSpacing: 1.4, fontWeight: 700 }}>{ch.label}</div>
+                    <div style={{ fontFamily: 'inter Sans,sans-serif', fontWeight: 700, fontSize: '1.12rem', color: '#0b1220', marginTop: 3 }}>{ch.value}</div>
+                    <div style={{ fontSize: '0.82rem', color: '#64748b', fontFamily: 'Inter,sans-serif', marginTop: 2 }}>{ch.sub}</div>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
 
-        {/* Single centered form */}
-        <div className="fade-up" style={{ maxWidth: 840, margin: '0 auto' }}>
-          <form onSubmit={handleSubmit} style={{
-            background: '#fff', border: '1px solid #e8e3dc', borderRadius: 22,
-            padding: '34px 32px', position: 'relative', overflow: 'hidden',
-            boxShadow: '0 18px 50px rgba(11,18,32,0.06)',
-          }}>
-            <div aria-hidden style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 4, background: 'var(--grad-tri)' }} />
+          {/* RIGHT — form */}
+          <div className="zfx-contact-right">
+            <form onSubmit={handleSubmit} style={{
+              background: '#fff', border: '1px solid #e8e3dc', borderRadius: 22,
+              padding: '34px 32px', position: 'relative', overflow: 'hidden',
+              boxShadow: '0 18px 50px rgba(11,18,32,0.06)',
+            }}>
+              <div aria-hidden style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 4, background: 'var(--grad-tri)' }} />
 
-            <h3 style={{
-              fontFamily: 'inter Sans,sans-serif', fontWeight: 600,
-              fontSize: '1.4rem', color: '#0b1220', marginBottom: 6, letterSpacing: '-0.014em',
-            }}>Book your free 60-minute call</h3>
-            <p style={{ fontFamily: 'Inter,sans-serif', color: '#64748b', fontSize: '0.92rem', marginBottom: 22, lineHeight: 1.65 }}>
-              We respond in one business day with a clear next step.
-            </p>
-
-            <div className="row g-3">
-              <div className="col-md-6">
-                <label style={{ fontSize: '0.82rem', fontWeight: 600, color: '#334155', fontFamily: 'Inter,sans-serif', marginBottom: 6, display: 'block' }}>Your name <span style={{ color: '#dc2626' }}>*</span></label>
-                <input required type="text" placeholder="Your full name" className="zfx-input" value={form.name} onChange={handleChange('name')} />
-              </div>
-              <div className="col-md-6">
-                <label style={{ fontSize: '0.82rem', fontWeight: 600, color: '#334155', fontFamily: 'Inter,sans-serif', marginBottom: 6, display: 'block' }}>Company</label>
-                <input type="text" placeholder="Company name" className="zfx-input" value={form.company} onChange={handleChange('company')} />
-              </div>
-              <div className="col-md-6">
-                <label style={{ fontSize: '0.82rem', fontWeight: 600, color: '#334155', fontFamily: 'Inter,sans-serif', marginBottom: 6, display: 'block' }}>Email <span style={{ color: '#dc2626' }}>*</span></label>
-                <input required type="email" placeholder="you@company.com" className="zfx-input" value={form.email} onChange={handleChange('email')} />
-              </div>
-              <div className="col-md-6">
-                <label style={{ fontSize: '0.82rem', fontWeight: 600, color: '#334155', fontFamily: 'Inter,sans-serif', marginBottom: 6, display: 'block' }}>Phone / WhatsApp</label>
-                <input type="tel" placeholder="+91 ..." className="zfx-input" value={form.phone} onChange={handleChange('phone')} />
-              </div>
-              <div className="col-12">
-                <label style={{ fontSize: '0.82rem', fontWeight: 600, color: '#334155', fontFamily: 'Inter,sans-serif', marginBottom: 6, display: 'block' }}>Your industry</label>
-                <input type="text" placeholder="e.g., D2C E-commerce, Healthcare, Real Estate..." className="zfx-input" value={form.industry} onChange={handleChange('industry')} />
-              </div>
-              <div className="col-12">
-                <label style={{ fontSize: '0.82rem', fontWeight: 600, color: '#334155', fontFamily: 'Inter,sans-serif', marginBottom: 6, display: 'block' }}>What Zoho stack do you need? <span style={{ color: '#dc2626' }}>*</span></label>
-                <textarea required placeholder="Which Zoho apps you use today (if any), the workflows you want to fix, who the system is for, your timeline..." className="zfx-input" value={form.requirement} onChange={handleChange('requirement')} />
-              </div>
-              <div className="col-12">
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12, marginTop: 4 }}>
-                  <p style={{ fontSize: '0.78rem', color: '#94a3b8', fontFamily: 'Inter,sans-serif', marginBottom: 0 }}>
-                    <i className="bi bi-shield-lock" style={{ marginRight: 6 }} />
-                    Your details stay between us. No spam, no SDR follow-up.
-                  </p>
-                  <button type="submit" className="btn-gradient ahover" style={{ background: '#dc2626', borderColor: '#dc2626', boxShadow: '0 14px 32px rgba(220,38,38,0.30)' }}>
-                    Send my brief <i className="bi bi-arrow-right" />
+              <div className="row g-3">
+                <div className="col-md-6">
+                  <label style={labelStyle}>Full Name <span style={{ color: '#dc2626' }}>*</span></label>
+                  <input required type="text" placeholder="Your name" className="zfx-input" value={form.name} onChange={handleChange('name')} />
+                </div>
+                <div className="col-md-6">
+                  <label style={labelStyle}>Email Address <span style={{ color: '#dc2626' }}>*</span></label>
+                  <input required type="email" placeholder="you@company.com" className="zfx-input" value={form.email} onChange={handleChange('email')} />
+                </div>
+                <div className="col-12">
+                  <label style={labelStyle}>Phone Number</label>
+                  <input type="tel" placeholder="+91 ..." className="zfx-input" value={form.phone} onChange={handleChange('phone')} />
+                </div>
+                <div className="col-12">
+                  <label style={labelStyle}>Your Requirement <span style={{ color: '#dc2626' }}>*</span></label>
+                  <textarea required placeholder="Tell us what you need help with..." className="zfx-input" value={form.requirement} onChange={handleChange('requirement')} />
+                </div>
+                <div className="col-12">
+                  <button type="submit" className="ahover" style={{
+                    width: '100%', background: '#dc2626', color: '#fff', border: 'none',
+                    borderRadius: 14, padding: '1rem 1.6rem',
+                    fontFamily: 'inter Sans,sans-serif', fontWeight: 700, fontSize: '1rem',
+                    display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8,
+                    boxShadow: '0 14px 32px rgba(220,38,38,0.30)', cursor: 'pointer',
+                  }}>
+                    Send My Requirement <i className="bi bi-arrow-right" />
                   </button>
                 </div>
               </div>
-            </div>
 
-            {submitted && (
-              <div style={{
-                marginTop: 18, padding: '14px 16px',
-                background: '#ecfdf5', border: '1px solid #a7f3d0', borderRadius: 12,
-                color: '#065f46', fontSize: '0.9rem', fontFamily: 'Inter,sans-serif',
-                display: 'flex', alignItems: 'center', gap: 10,
-              }}>
-                <i className="bi bi-check-circle-fill" style={{ fontSize: '1.1rem' }} />
-                Your email client just opened with your brief. Hit send and we'll be in touch within a business day.
-              </div>
-            )}
-          </form>
-
-          {/* booking alternative */}
-          <p className="fade-up text-center" style={{ marginTop: 20, fontFamily: 'Inter,sans-serif', fontSize: '0.92rem', color: '#64748b' }}>
-            Prefer to talk it through?{' '}
-            <a
-              href="https://arul-zoflowx.zohobookings.in/#/Zoho_Consultation"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ color: '#dc2626', fontWeight: 700, textDecoration: 'none' }}
-            >
-              Book a free 30-min call <i className="bi bi-arrow-right" style={{ fontSize: '0.85rem' }} />
-            </a>
-          </p>
+              {submitted && (
+                <div style={{
+                  marginTop: 18, padding: '14px 16px',
+                  background: '#ecfdf5', border: '1px solid #a7f3d0', borderRadius: 12,
+                  color: '#065f46', fontSize: '0.9rem', fontFamily: 'Inter,sans-serif',
+                  display: 'flex', alignItems: 'center', gap: 10,
+                }}>
+                  <i className="bi bi-check-circle-fill" style={{ fontSize: '1.1rem' }} />
+                  Your email client just opened with your brief. Hit send and we'll be in touch within a business day.
+                </div>
+              )}
+            </form>
+          </div>
         </div>
       </div>
     </section>
@@ -1800,6 +1772,13 @@ function FAQ() {
     return () => observer.disconnect()
   }, [])
 
+  // Shared question style — keeps every FAQ <h3> identical in size/weight
+  const questionStyle = {
+    margin: 0, fontFamily: 'inter Sans,sans-serif',
+    fontSize: '1rem', fontWeight: 600, color: '#0b1220',
+    letterSpacing: '-0.012em', flex: 1, lineHeight: 1.4,
+  }
+
   return (
     <section id="faq" ref={ref} style={{ background: '#fafaf7', position: 'relative', overflow: 'hidden' }}>
       <div aria-hidden style={{ position: 'absolute', top: '10%', right: '-10%', width: 460, height: 460, background: 'radial-gradient(circle, rgba(37,99,235,0.07), transparent 65%)', filter: 'blur(40px)' }} />
@@ -1848,11 +1827,7 @@ function FAQ() {
                         onMouseEnter={e => { if (!isOpen) e.currentTarget.parentElement.style.borderColor = `${accent}66` }}
                         onMouseLeave={e => { if (!isOpen) e.currentTarget.parentElement.style.borderColor = '#e8e3dc' }}
                       >
-                        <h3 style={{
-                          margin: 0, fontFamily: 'inter Sans,sans-serif',
-                          fontSize: '1rem', fontWeight: 600, color: '#0b1220',
-                          letterSpacing: '-0.012em', flex: 1, lineHeight: 1.4,
-                        }}>{f.q}</h3>
+                        <h3 style={questionStyle}>{f.q}</h3>
                         <span style={{
                           width: 32, height: 32, borderRadius: '50%',
                           background: isOpen ? accent : '#f6f1ea',
@@ -1995,8 +1970,7 @@ function Hero() {
 
           <div className="fade-up" style={{
             display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 0,
-            width: '90vw',
-            marginLeft: 'calc(50% - 45vw)', marginRight: 'calc(50% - 45vw)',
+            width: '100%', maxWidth: 980, margin: '0 auto',
             background: '#fff', border: '1px solid #e8e3dc', borderRadius: 18,
             padding: '30px 24px', boxShadow: '0 10px 30px rgba(11,18,32,0.05)',
           }}>
@@ -2039,24 +2013,24 @@ function Problems() {
       <div aria-hidden style={{ position: 'absolute', bottom: -100, left: -120, width: 360, height: 360, borderRadius: '50%', background: 'radial-gradient(circle, rgba(37,99,235,0.08), transparent 65%)', filter: 'blur(30px)' }} />
 
       <div className="container position-relative">
-        <div className="text-center mb-5 fade-up" style={{ maxWidth: 920, margin: '0 auto 40px' }}>
+        <div className="text-center mb-5 fade-up" style={{ maxWidth: 1080, margin: '0 auto 40px' }}>
           <div style={{ display: 'flex', justifyContent: 'center' }}>
             <span className="section-label">The Honest Truth</span>
           </div>
           <h2 style={{ fontWeight: 700 }} className="section-title">
             Zoho One is powerful. <span className="grad-blue-red">So why does it still feel messy?</span>
           </h2>
-          <p className="section-sub mx-auto">
-            You bought Zoho One because you thought it could run your entire business. But somewhere along the way your team is back to spreadsheets, WhatsApp groups, and three people editing the same customer record. Sound familiar?
+          <p className="section-sub mx-auto" style={{ maxWidth: 1000, fontSize: '1.18rem', fontWeight: 500, color: '#475569', lineHeight: 1.55 }}>
+            You bought Zoho One to run your entire business, yet your team is back to spreadsheets, WhatsApp groups, and three people editing the same customer record. Sound familiar?
           </p>
         </div>
 
-        <div className="row g-3 g-md-4">
+        <div className="row g-4">
           {items.map((it, i) => (
-            <div key={it.n} className="col-md-6 col-lg-3 fade-up" style={{ transitionDelay: `${(i % 4) * 0.05}s` }}>
+            <div key={it.n} className="col-md-6 col-lg-6 fade-up" style={{ transitionDelay: `${(i % 4) * 0.05}s` }}>
               <div style={{
-                background: '#fff', border: '1px solid #e8e3dc', borderRadius: 18,
-                height: '100%', padding: '26px 24px', position: 'relative', overflow: 'hidden',
+                background: '#fff', border: '1px solid #e8e3dc', borderRadius: 22,
+                height: '100%', padding: '28px 26px', position: 'relative', overflow: 'hidden',
                 transition: 'all 0.36s cubic-bezier(.2,.7,.2,1)',
               }}
                 onMouseEnter={e => { const el = e.currentTarget; el.style.transform = 'translateY(-5px)'; el.style.borderColor = it.color; el.style.boxShadow = `0 20px 44px ${it.color}1f`; el.querySelector('.pb-bar').style.transform = 'scaleX(1)'; el.querySelector('.pb-icon').style.background = it.color; el.querySelector('.pb-icon').style.color = '#fff' }}
@@ -2085,7 +2059,7 @@ function Problems() {
           }}>
             <div aria-hidden style={{ position: 'absolute', top: -80, right: -60, width: 280, height: 280, borderRadius: '50%', background: 'radial-gradient(circle, rgba(38,110,179,0.35), transparent 70%)', pointerEvents: 'none' }} />
             <div aria-hidden style={{ position: 'absolute', bottom: -100, left: -40, width: 260, height: 260, borderRadius: '50%', background: 'radial-gradient(circle, rgba(223,58,60,0.18), transparent 70%)', pointerEvents: 'none' }} />
-            <div style={{ maxWidth: 720, position: 'relative', zIndex: 1 }}>
+            <div style={{ flex: '1 1 60%', minWidth: 280, position: 'relative', zIndex: 1 }}>
               <h3 style={{ fontFamily: 'inter Sans,sans-serif', fontWeight: 600, fontSize: 'clamp(1.3rem, 2.6vw, 1.9rem)', color: '#ffffff', marginBottom: 0, letterSpacing: '-0.02em', lineHeight: 1.3 }}>
                 &quot;If even one of these sounds like your week, ZoFlowX can probably fix it within 30 days.&quot;
               </h3>
@@ -2094,7 +2068,7 @@ function Problems() {
               display: 'inline-flex', alignItems: 'center', gap: 10,
               background: '#DF3A3C', color: '#fff', border: 'none', borderRadius: 14, padding: '1rem 2rem',
               fontFamily: 'inter Sans,sans-serif', fontWeight: 700, fontSize: '0.95rem',
-              textDecoration: 'none', position: 'relative', zIndex: 1,
+              textDecoration: 'none', position: 'relative', zIndex: 1, marginLeft: 'auto',
               boxShadow: '0 10px 28px rgba(223,58,60,0.40)', whiteSpace: 'nowrap',
             }}
               onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.background = '#c92f31' }}
@@ -2216,11 +2190,11 @@ function Process() {
             </span>
           </div>
           <h2 style={{ fontFamily: 'inter Sans,sans-serif', fontSize: 'clamp(2rem, 4.3vw, 3.15rem)', fontWeight: 600, color: '#fff', marginBottom: 18, letterSpacing: '-0.024em', lineHeight: 1.08 }}>
-            Four simple steps. <span style={{ background: 'linear-gradient(95deg, #93c5fd, #fca5a5, #fcd34d)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>No big-bang launches</span>
+          We don&apos;t launch everything <span style={{ background: 'linear-gradient(95deg, #93c5fd, #fca5a5, #fcd34d)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}> We launch what matters.</span>
           </h2>
-          <p style={{ color: 'rgba(255,255,255,0.74)', fontSize: '1.04rem', maxWidth: 760, margin: '0 auto', fontFamily: 'Inter,sans-serif', lineHeight: 1.72 }}>
-            We&apos;ve seen too many Zoho rollouts fail on day one. So we take the opposite approach, small phases, quick wins, your team learning as we go. You see results in week 2, not week 20.
-          </p>
+          {/* <p style={{ color: 'rgba(255,255,255,0.74)', fontSize: '1.04rem', maxWidth: 760, margin: '0 auto', fontFamily: 'Inter,sans-serif', lineHeight: 1.72 }}>
+            
+          </p> */}
         </div>
 
         <div className="d-none d-lg-block fade-up" style={{ marginTop: 60 }}>
@@ -2409,43 +2383,6 @@ function Promise() {
   )
 }
 
-/* ===================== RelatedPages ===================== */
-function RelatedPages() {
-  const pages = [
-    { label: 'Hire Zoho Developer', href: '#', icon: 'bi-person-badge' },
-    { label: 'Zoho Customization Services', href: '#', icon: 'bi-sliders' },
-    { label: 'Zoho Managed Services', href: '#', icon: 'bi-gear' },
-  ]
-  return (
-    <section style={{ background: '#fff', position: 'relative', borderTop: '1px solid #f0ece6' }}>
-      <div className="container">
-        <h2 className="section-title" style={{ fontWeight: 700, textAlign: 'center', marginBottom: 28 }}>
-          Related <span className="grad-blue-red">Pages</span>
-        </h2>
-        <div className="row g-3 justify-content-center">
-          {pages.map((p, i) => {
-            const color = ['#2563eb', '#dc2626', '#f59e0b'][i % 3]
-            return (
-              <div key={p.label} className="col-md-4">
-                <a href={p.href} style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '18px 22px', background: '#fafaf7', border: '1px solid #e8e3dc', borderRadius: 16, textDecoration: 'none', transition: 'all 0.3s var(--ease-out)' }}
-                  onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.borderColor = color; e.currentTarget.style.boxShadow = `0 14px 30px ${color}1f`; e.currentTarget.style.background = '#fff' }}
-                  onMouseLeave={e => { e.currentTarget.style.transform = ''; e.currentTarget.style.borderColor = '#e8e3dc'; e.currentTarget.style.boxShadow = ''; e.currentTarget.style.background = '#fafaf7' }}
-                >
-                  <div style={{ width: 44, height: 44, borderRadius: 12, background: `${color}15`, color, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.2rem', flexShrink: 0 }}>
-                    <i className={`bi ${p.icon}`} />
-                  </div>
-                  <span style={{ fontFamily: 'inter Sans,sans-serif', fontWeight: 700, fontSize: '0.98rem', color: '#0b1220' }}>{p.label}</span>
-                  <i className="bi bi-arrow-right" style={{ marginLeft: 'auto', color }} />
-                </a>
-              </div>
-            )
-          })}
-        </div>
-      </div>
-    </section>
-  )
-}
-
 /* ===================== Page (default export) ===================== */
 const PAGE_META = {
   title: 'Zoho One Customization Services | ZoFlowX',
@@ -2491,7 +2428,6 @@ export default function ZohoOneCustomizationPage() {
         <Resources />
         <Contact />
         <FAQ />
-        <RelatedPages />
       </main>
       <Footer />
       <ScrollTop />
